@@ -47,7 +47,22 @@ func ProfileDir(name string) (string, error) {
 	return filepath.Join(baseDir, name), nil
 }
 
-func linkSessions(profileDir string) error {
+func ExistingProfileDir(name string) (string, error) {
+	profileDir, err := ProfileDir(name)
+	if err != nil {
+		return "", err
+	}
+	info, err := os.Lstat(profileDir)
+	if err != nil {
+		return "", err
+	}
+	if !info.IsDir() {
+		return "", fmt.Errorf("profile must be a real directory: %s", profileDir)
+	}
+	return profileDir, nil
+}
+
+func linkSessionDirs(profileDir string) error {
 	sessionsDir, err := SessionsDir()
 	if err != nil {
 		return err

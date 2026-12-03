@@ -41,7 +41,7 @@ func Add(name string) (err error) {
 		}
 	}()
 
-	if err := linkSessions(profileDir); err != nil {
+	if err := linkSessionDirs(profileDir); err != nil {
 		return err
 	}
 

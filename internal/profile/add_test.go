@@ -15,7 +15,7 @@ import (
 )
 
 type addTestEnv struct {
-	home     string
+	baseDir  string
 	profile  string
 	sessions string
 	archive  string
@@ -31,7 +31,7 @@ func setupAddTest(t *testing.T) addTestEnv {
 	}
 	root := t.TempDir()
 	env := addTestEnv{
-		home:     filepath.Join(root, "profiles"),
+		baseDir:  filepath.Join(root, "profiles"),
 		profile:  filepath.Join(root, "profiles", "main"),
 		sessions: filepath.Join(root, "sessions"),
 		archive:  filepath.Join(root, "archived_sessions"),
@@ -63,7 +63,7 @@ func setupAddTest(t *testing.T) addTestEnv {
 	}
 	t.Setenv("HOME", root)
 	t.Setenv("CODEX_HOME", filepath.Join(root, "parent-home"))
-	t.Setenv("CODEX_PROFILES_HOME", env.home)
+	t.Setenv("CODEX_PROFILES_HOME", env.baseDir)
 	t.Setenv("CODEX_PROFILES_SESSIONS_DIR", env.sessions)
 	t.Setenv("CODEX_PROFILES_ARCHIVED_SESSIONS_DIR", env.archive)
 	t.Setenv("PATH", bin)
@@ -198,7 +198,7 @@ func TestAddRejectsExistingProfile(t *testing.T) {
 			default:
 				target := env.sessions
 				if kind == "dangling symlink" {
-					target = filepath.Join(env.home, "missing")
+					target = filepath.Join(env.baseDir, "missing")
 				}
 				if err := os.Symlink(target, env.profile); err != nil {
 					t.Fatal(err)
@@ -218,7 +218,7 @@ func TestAddRejectsExistingProfile(t *testing.T) {
 			default:
 				want := env.sessions
 				if kind == "dangling symlink" {
-					want = filepath.Join(env.home, "missing")
+					want = filepath.Join(env.baseDir, "missing")
 				}
 				if got, err := os.Readlink(env.profile); err != nil || got != want {
 					t.Fatalf("existing link changed: target = %q, error = %v", got, err)
@@ -321,24 +321,24 @@ func TestAddProcess(t *testing.T) {
 		if index == len(os.Args) {
 			t.Fatal("missing helper arguments")
 		}
-		home := os.Getenv("CODEX_HOME")
+		codexHome := os.Getenv("CODEX_HOME")
 		data, err := json.Marshal(struct {
 			Home string
 			Args []string
-		}{home, os.Args[index+1:]})
+		}{codexHome, os.Args[index+1:]})
 		if err != nil {
 			t.Fatal(err)
 		}
 		if err := os.WriteFile(os.Getenv("CODEX_PROFILES_TEST_LOG"), data, 0o600); err != nil {
 			t.Fatal(err)
 		}
-		requireAddFile(t, filepath.Join(home, "config.toml"), "cli_auth_credentials_store = \"file\"\n")
+		requireAddFile(t, filepath.Join(codexHome, "config.toml"), "cli_auth_credentials_store = \"file\"\n")
 		for name, variable := range map[string]string{"sessions": "CODEX_PROFILES_SESSIONS_DIR", "archived_sessions": "CODEX_PROFILES_ARCHIVED_SESSIONS_DIR"} {
-			if got, err := os.Readlink(filepath.Join(home, name)); err != nil || got != os.Getenv(variable) {
+			if got, err := os.Readlink(filepath.Join(codexHome, name)); err != nil || got != os.Getenv(variable) {
 				t.Fatalf("profile was not ready before login: %s", name)
 			}
 		}
-		if err := os.WriteFile(filepath.Join(home, "auth.json"), []byte("test credentials"), 0o600); err != nil {
+		if err := os.WriteFile(filepath.Join(codexHome, "auth.json"), []byte("test credentials"), 0o600); err != nil {
 			t.Fatal(err)
 		}
 		switch os.Getenv("CODEX_PROFILES_TEST_LOGIN") {

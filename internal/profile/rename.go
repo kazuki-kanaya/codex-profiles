@@ -16,16 +16,9 @@ func ValidateRename(oldName, newName string) error {
 			return err
 		}
 	}
-	oldDir, err := ProfileDir(oldName)
+	oldDir, err := ExistingProfileDir(oldName)
 	if err != nil {
 		return err
-	}
-	info, err := os.Lstat(oldDir)
-	if err != nil {
-		return err
-	}
-	if !info.IsDir() {
-		return fmt.Errorf("profile must be a real directory: %s", oldDir)
 	}
 	archiveDir, err := ArchivedSessionsDir()
 	if err != nil {
@@ -100,7 +93,7 @@ func Rename(oldName, newName string) (err error) {
 			return err
 		}
 	}
-	if err := linkSessions(newDir); err != nil {
+	if err := linkSessionDirs(newDir); err != nil {
 		return err
 	}
 
