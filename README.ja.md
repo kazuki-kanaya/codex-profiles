@@ -76,7 +76,13 @@ codex-profiles main    # ターミナル1
 codex-profiles work    # ターミナル2
 ```
 
-名前の後ろには、いつものCodexの引数を渡せます。
+追加の引数なしで `resume` を実行すると、別アカウントで始めたセッションも含め、共有のローカル履歴をCodexの選択画面から開けます。
+
+```sh
+codex-profiles work resume
+```
+
+セッションIDを指定すると直接開けます。その他の引数もCodexに渡せます。
 
 ```sh
 codex-profiles work resume <SESSION_ID>
@@ -94,6 +100,7 @@ alias cdx='codex-profiles'
 | --- | --- |
 | `add NAME` | 登録してログイン |
 | `list` | アカウントと利用枠を表示 |
+| `NAME resume` | 共有のローカル履歴からセッションを選択 |
 | `NAME [args...]` | 指定したアカウントでCodexを起動 |
 | `rename OLD NEW` | 名前を変更 |
 | `remove NAME` | 削除 |
@@ -121,7 +128,7 @@ alias cdx='codex-profiles'
 
 共有するのは `sessions/` と `archived_sessions/` だけです。SQLiteやdaemonの状態はアカウントごとに保存します。
 
-同じセッションを複数のCodexから同時に更新しないでください。履歴一覧は完全には同期されないため、再開時はセッションIDを指定してください。`/fork`・`/side` や履歴形式の互換性は、Codexのバージョンに依存します。
+同じセッションを複数のCodexから同時に更新しないでください。クライアントによって履歴一覧が異なる場合があります。`/fork`・`/side` や履歴形式の互換性は、Codexのバージョンに依存します。
 
 <details>
 <summary>保存先を変更したい場合</summary>

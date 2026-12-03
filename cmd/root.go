@@ -28,6 +28,9 @@ var rootCmd = &cobra.Command{
 		if err := validateProfileName(cmd, name); err != nil {
 			return err
 		}
+		if len(args) == 2 && args[1] == "resume" {
+			return resumeSession(name)
+		}
 		return profile.Run(name, args[1:]...)
 	},
 }

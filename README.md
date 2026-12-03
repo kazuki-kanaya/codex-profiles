@@ -77,7 +77,13 @@ codex-profiles main    # Terminal 1
 codex-profiles work    # Terminal 2
 ```
 
-Arguments after the profile name are passed directly to Codex.
+Run `resume` without extra arguments to open the Codex session picker with shared local history, including sessions started under other accounts.
+
+```sh
+codex-profiles work resume
+```
+
+Pass a session ID to open it directly. Other Codex arguments are forwarded to Codex.
 
 ```sh
 codex-profiles work resume <SESSION_ID>
@@ -95,6 +101,7 @@ alias cdx='codex-profiles'
 | --- | --- |
 | `add NAME` | Create a profile and log in |
 | `list` | Show accounts and remaining usage limits |
+| `NAME resume` | Pick a session from shared local history |
 | `NAME [args...]` | Run Codex with the selected account |
 | `rename OLD NEW` | Rename a profile |
 | `remove NAME` | Remove a profile |
@@ -122,7 +129,7 @@ Adding an account creates a separate `CODEX_HOME` and links to the shared sessio
 
 Only `sessions/` and `archived_sessions/` are shared. SQLite databases and daemon state are kept separate for each account.
 
-Do not update the same session from multiple Codex processes at once. Session lists may differ between clients, so use a session ID when resuming. Compatibility with `/fork`, `/side`, and session history formats depends on your Codex version.
+Do not update the same session from multiple Codex processes at once. Session lists may differ between clients. Compatibility with `/fork`, `/side`, and session history formats depends on your Codex version.
 
 <details>
 <summary>Customize storage locations</summary>
