@@ -34,12 +34,12 @@ var listCmd = &cobra.Command{
 			go func() {
 				defer workers.Done()
 				defer func() { <-slots }()
-				home, err := profile.ProfileDir(name)
+				profileDir, err := profile.ProfileDir(name)
 				if err != nil {
 					results[i].err = err
 					return
 				}
-				results[i].usage, results[i].err = codex.ReadUsage(home)
+				results[i].usage, results[i].err = codex.ReadUsage(profileDir)
 			}()
 		}
 		workers.Wait()
