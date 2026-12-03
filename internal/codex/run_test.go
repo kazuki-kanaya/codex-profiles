@@ -30,10 +30,10 @@ func TestRun(t *testing.T) {
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
 			root := t.TempDir()
-			home := filepath.Join(root, "profile home")
+			codexHome := filepath.Join(root, "profile home")
 			bin := filepath.Join(root, "bin")
 			logPath := filepath.Join(root, "invocation")
-			for _, dir := range []string{home, bin} {
+			for _, dir := range []string{codexHome, bin} {
 				if err := os.Mkdir(dir, 0o700); err != nil {
 					t.Fatal(err)
 				}
@@ -49,7 +49,7 @@ func TestRun(t *testing.T) {
 			t.Setenv("CODEX_PROFILES_TEST_LOG", logPath)
 			t.Setenv("CODEX_PROFILES_TEST_EXIT", strconv.Itoa(tt.exit))
 
-			err := Run(context.Background(), home, tt.args...)
+			err := Run(context.Background(), codexHome, tt.args...)
 
 			switch {
 			case tt.missing:
@@ -73,7 +73,7 @@ func TestRun(t *testing.T) {
 				}
 				return
 			}
-			want := strings.Join(append([]string{home}, tt.args...), "\x00") + "\x00"
+			want := strings.Join(append([]string{codexHome}, tt.args...), "\x00") + "\x00"
 			if logErr != nil || string(log) != want {
 				t.Errorf("Codex invocation = %q, error = %v; want %q", log, logErr, want)
 			}

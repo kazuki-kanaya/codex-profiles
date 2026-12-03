@@ -42,7 +42,7 @@ curl -fsSL https://raw.githubusercontent.com/kazuki-kanaya/codex-profiles/main/i
 <details>
 <summary>通过 Go 或 Homebrew 安装</summary>
 
-Go 1.27.3 及以上版本：
+Go 1.27.4 及以上版本：
 
 ```sh
 go install github.com/kazuki-kanaya/codex-profiles@latest
@@ -77,7 +77,13 @@ codex-profiles main    # 终端 1
 codex-profiles work    # 终端 2
 ```
 
-配置名称后面的参数会原样传给 Codex。
+运行 `resume` 时不加其他参数，即可通过 Codex 的会话选择器打开共享的本地历史，包括使用其他账号创建的会话。
+
+```sh
+codex-profiles work resume
+```
+
+可以在配置名称后传入常用的 Codex 参数。
 
 ```sh
 codex-profiles work resume <SESSION_ID>
@@ -95,6 +101,7 @@ alias cdx='codex-profiles'
 | --- | --- |
 | `add NAME` | 创建配置并登录 |
 | `list` | 查看账号及剩余额度 |
+| `NAME resume` | 从共享的本地历史中选择会话 |
 | `NAME [args...]` | 使用指定账号运行 Codex |
 | `rename OLD NEW` | 重命名配置 |
 | `remove NAME` | 删除配置 |
@@ -122,7 +129,7 @@ alias cdx='codex-profiles'
 
 只有 `sessions/` 和 `archived_sessions/` 会共享。SQLite 数据库和后台守护进程的状态按账号分别保存。
 
-不要让多个 Codex 进程同时更新同一个会话。各客户端的会话列表可能不完全一致，请通过会话 ID 继续会话。`/fork`、`/side` 及历史格式的兼容性取决于 Codex 版本。
+请勿同时通过不同的配置更新同一个会话。Codex Desktop 与配置同时使用时也一样。`/fork`、`/side` 及历史格式的兼容性取决于 Codex 版本。
 
 <details>
 <summary>自定义存储位置</summary>

@@ -30,7 +30,7 @@ func TestRun(t *testing.T) {
 		t.Run(tt.name, func(t *testing.T) {
 			root := t.TempDir()
 			baseDir := filepath.Join(root, "profiles")
-			home := filepath.Join(baseDir, tt.profile)
+			profileDir := filepath.Join(baseDir, tt.profile)
 			bin := filepath.Join(root, "bin")
 			logPath := filepath.Join(root, "invocation")
 			for _, dir := range []string{baseDir, bin} {
@@ -40,11 +40,11 @@ func TestRun(t *testing.T) {
 			}
 			switch tt.kind {
 			case "directory":
-				if err := os.Mkdir(home, 0o700); err != nil {
+				if err := os.Mkdir(profileDir, 0o700); err != nil {
 					t.Fatal(err)
 				}
 			case "file":
-				if err := os.WriteFile(home, nil, 0o600); err != nil {
+				if err := os.WriteFile(profileDir, nil, 0o600); err != nil {
 					t.Fatal(err)
 				}
 			case "symlink", "dangling symlink":
@@ -52,7 +52,7 @@ func TestRun(t *testing.T) {
 				if tt.kind == "dangling symlink" {
 					target = filepath.Join(root, "missing")
 				}
-				if err := os.Symlink(target, home); err != nil {
+				if err := os.Symlink(target, profileDir); err != nil {
 					t.Fatal(err)
 				}
 			}
@@ -78,7 +78,7 @@ func TestRun(t *testing.T) {
 				}
 				return
 			}
-			want := strings.Join(append([]string{home}, args...), "\x00") + "\x00"
+			want := strings.Join(append([]string{profileDir}, args...), "\x00") + "\x00"
 			if logErr != nil || string(log) != want {
 				t.Errorf("Codex invocation = %q, error = %v; want %q", log, logErr, want)
 			}
