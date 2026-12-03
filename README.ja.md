@@ -82,7 +82,7 @@ codex-profiles work    # ターミナル2
 codex-profiles work resume
 ```
 
-セッションIDを指定すると直接開けます。その他の引数もCodexに渡せます。
+名前の後ろには、いつものCodexの引数を渡せます。
 
 ```sh
 codex-profiles work resume <SESSION_ID>
@@ -128,7 +128,7 @@ alias cdx='codex-profiles'
 
 共有するのは `sessions/` と `archived_sessions/` だけです。SQLiteやdaemonの状態はアカウントごとに保存します。
 
-同じセッションを複数のCodexから同時に更新しないでください。クライアントによって履歴一覧が異なる場合があります。`/fork`・`/side` や履歴形式の互換性は、Codexのバージョンに依存します。
+同じセッションを複数のプロファイルから同時に更新しないでください。Codex Desktopとプロファイルを併用する場合も同様です。`/fork`・`/side` や履歴形式の互換性は、Codexのバージョンに依存します。
 
 <details>
 <summary>保存先を変更したい場合</summary>

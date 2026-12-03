@@ -83,7 +83,7 @@ Run `resume` without extra arguments to open the Codex session picker with share
 codex-profiles work resume
 ```
 
-Pass a session ID to open it directly. Other Codex arguments are forwarded to Codex.
+You can pass the usual Codex arguments after the profile name.
 
 ```sh
 codex-profiles work resume <SESSION_ID>
@@ -129,7 +129,7 @@ Adding an account creates a separate `CODEX_HOME` and links to the shared sessio
 
 Only `sessions/` and `archived_sessions/` are shared. SQLite databases and daemon state are kept separate for each account.
 
-Do not update the same session from multiple Codex processes at once. Session lists may differ between clients. Compatibility with `/fork`, `/side`, and session history formats depends on your Codex version.
+Avoid updating the same session simultaneously from different profiles or from both Codex Desktop and a profile. Compatibility with `/fork`, `/side`, and session history formats depends on your Codex version.
 
 <details>
 <summary>Customize storage locations</summary>

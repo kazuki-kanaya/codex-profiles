@@ -83,7 +83,7 @@ codex-profiles work    # 终端 2
 codex-profiles work resume
 ```
 
-指定会话 ID 可以直接打开会话。其他参数也会传给 Codex。
+可以在配置名称后传入常用的 Codex 参数。
 
 ```sh
 codex-profiles work resume <SESSION_ID>
@@ -129,7 +129,7 @@ alias cdx='codex-profiles'
 
 只有 `sessions/` 和 `archived_sessions/` 会共享。SQLite 数据库和后台守护进程的状态按账号分别保存。
 
-不要让多个 Codex 进程同时更新同一个会话。各客户端的会话列表可能不完全一致。`/fork`、`/side` 及历史格式的兼容性取决于 Codex 版本。
+请勿同时通过不同的配置更新同一个会话。Codex Desktop 与配置同时使用时也一样。`/fork`、`/side` 及历史格式的兼容性取决于 Codex 版本。
 
 <details>
 <summary>自定义存储位置</summary>
