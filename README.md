@@ -42,7 +42,7 @@ Run the same command to update. Set `INSTALL_DIR` to choose a different location
 <details>
 <summary>Install with Go or Homebrew</summary>
 
-With Go 1.27.3 or later:
+With Go 1.27.4 or later:
 
 ```sh
 go install github.com/kazuki-kanaya/codex-profiles@latest

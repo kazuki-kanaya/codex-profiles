@@ -41,7 +41,7 @@ curl -fsSL https://raw.githubusercontent.com/kazuki-kanaya/codex-profiles/main/i
 <details>
 <summary>Go・Homebrewからインストールする</summary>
 
-Go 1.27.3以降：
+Go 1.27.4以降：
 
 ```sh
 go install github.com/kazuki-kanaya/codex-profiles@latest

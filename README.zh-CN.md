@@ -42,7 +42,7 @@ curl -fsSL https://raw.githubusercontent.com/kazuki-kanaya/codex-profiles/main/i
 <details>
 <summary>通过 Go 或 Homebrew 安装</summary>
 
-Go 1.27.3 及以上版本：
+Go 1.27.4 及以上版本：
 
 ```sh
 go install github.com/kazuki-kanaya/codex-profiles@latest
